@@ -7,7 +7,7 @@
 #   - the dynamic plugins volume honours the StorageClass settings.
 #
 # Usage: hack/assert-rendered-values.sh [chart-dir]   (default: charts/rhdh)
-# Requires helm and yq (mikefarah v4); run `helm dependency build <chart-dir>` first.
+# Requires helm, yq (mikefarah v4), and Node.js; run `helm dependency build <chart-dir>` first.
 
 set -euo pipefail
 
@@ -150,3 +150,5 @@ if ((failures > 0)); then
   exit 1
 fi
 echo "All ${checks} rendered-values assertions passed"
+
+"${SCRIPT_DIR}/assert-learning-paths-proxy.sh" "${CHART}"
